@@ -12,7 +12,7 @@ Most PTS functionality is embedded in the 'core' subpackage. This subpackage is 
 
 | Core subpackage  | Description                                                                               |
 | ---------------- |-------------------------------------------------------------------------------------------|
-| Basics           | Contains basic classes not directly to SKIRT simulations                                  | 
+| Basics           | Contains basic classes not directly related to SKIRT simulations                          | 
 | Simulation       | Contains classes representing SKIRT simulation related items                              |
 | Launch           | Contains classes used for launching SKIRT simulations on local or remote systems          |
 | Prep             | Contains utilities used to prepare the SKIRT environment or specific SKIRT simulations    |
@@ -28,11 +28,11 @@ The 'do' subdirectory of the PTS package is also subdivided into a few different
 
 Related to the code structure changes, the new version of PTS introduces small changes in the installation procedure. Whereas before, the installation instructions would suggest to place the PTS repository in a folder called 'git', the recommended procedure now is to name this folder 'pts', so that it can be recognized by the user's python environment as a single package with the same name. As discussed in the previous item, this requires user-created scripts based on PTS functionality to use the `from pts` or `import pts` syntax for the relevant import statements.
 
-Along those lines, the path referred to by the 'pts' alias (defined in the user's .profile or .bashrc) also has to accomodated. Whereas previously, 'pts' would be an alias for 'python -m do', the correct way of defining this alias is now `python -m pts.do`.
+Along those lines, the path referred to by the 'pts' alias (defined in the user's .profile or .bashrc) also has to adjusted. Whereas previously, 'pts' would be an alias for 'python -m do', the correct way of defining this alias is now `python -m pts.do`.
 
-As mentioned in the previous item, the PTS 'do' scripts have been reorganized to fit in either of these 4 subdirectories: 'core', 'eagle', 'magic' or 'modeling'. The scripts in each of these subdirectories expose the functionality implemented in the corresponding PTS subpackage of the same name. 
+As mentioned in the previous item, the PTS 'do' scripts have been reorganized to fit in either of these four subdirectories: 'core', 'eagle', 'magic' or 'modeling'. The scripts in each of these subdirectories expose the functionality implemented in the corresponding PTS subpackage of the same name. 
 
-When launching a PTS command-line statement, the name of the script file (or a part of it) is usually enough for PTS to understand what you want (e.g. `pts upgrade` launches the 'do/core/upgradeskifiles' script), but sometimes the command is ambigious. This happens when the abbreviated name is too short to differentiate between different scripts, or when a script with the same name is present in two or more 'do' subdirectories. In these cases, the ambiguity is easly resolved by stating the full name of the script and/or adding the 'do' subdirectory name (for example `pts eagle/run`). When a command is ambigious, PTS will now give you a list of matching scripts.
+When launching a PTS command-line statement, the name of the script file (or a part of it) is usually enough for PTS to understand what you want (e.g. `pts upgrade` launches the 'do/core/upgradeskifiles' script), but sometimes the command is ambigious. This happens when the abbreviated name is too short to differentiate between different scripts, or when a script with the same name is present in two or more 'do' subdirectories. In these cases, the ambiguity is easly resolved by stating the full name of the script and/or adding the 'do' subdirectory name (for example `pts eagle/run`). When a command is ambigious, PTS will give you a list of matching scripts.
 
 3. Insight in PTS dependencies
 ------------------------------
