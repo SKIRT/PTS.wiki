@@ -1,4 +1,3 @@
-Welcome to the PTS wiki!  
 This page describes some of the changes and new features introduced with PTS 7.3 (December 23, 2015).
 
 1. New code structure
